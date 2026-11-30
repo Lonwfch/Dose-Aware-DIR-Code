@@ -1,0 +1,26 @@
+# Anatomy-FOV candidate safety for residual Direct-SVF.
+# This is not a coverage loss and is not a C_D_RS dose-support metric.
+#
+# Hard constraint: union of configured C2 clinical M2 ROIs (the SoftDVH
+# organ list for the run). Occupancy 0.5. New OOB is counted only on
+# identity-residual in-FOV voxels. Candidate validity is the residual
+# pull coordinate at voxel centers, not exp_svf transform_validity.
+# Any newly OOB clinical voxel is logged. A candidate is rejected only
+# when the union loss exceeds 1%, or when one configured clinical ROI loses
+# both more than 10 voxels and more than 5% of its identity-valid support.
+# The approved boundary exception keeps a clinical ROI reportable but
+# non-failing when every new OOB voxel is on an image face, with at most 16
+# voxels and at most 10% of that ROI's identity-valid support.
+# Strict greater-than comparisons make the configured limits inclusive.
+# External/Body new-OOB remains a diagnostic only.
+policy_id: fixed_c2_clinical_roi_substantial_anatomy_fov
+reference: configured_c2_clinical_rois
+hard_constraint: clinical_roi_union
+occupancy_threshold: 0.5
+clinical_new_oob_count_tolerance: 0
+clinical_new_oob_fraction_tolerance: 0.01
+clinical_roi_new_oob_count_tolerance: 10
+clinical_roi_new_oob_fraction_tolerance: 0.05
+clinical_roi_boundary_new_oob_count_tolerance: 16
+clinical_roi_boundary_new_oob_fraction_tolerance: 0.10
+identity: identity_residual

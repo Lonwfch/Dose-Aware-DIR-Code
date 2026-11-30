@@ -1,0 +1,33 @@
+organs:
+  - Carina
+  - Heart
+  - Lung_L
+  - Lung_R
+  - SpinalCanal
+  - esophagus
+dose_bins_gy:
+  start: 0
+  stop: 52
+  step: 1
+kaichen:
+  comparison_pairs:
+    - c1_vs_stage1
+    - c1_vs_stage2
+    - stage1_vs_stage2
+  mask_views: [target_roi, warped_source_roi]
+  axial_levels: 5
+  angular_sectors: 4
+  duvh_threshold_gy: 2.0
+  duvh_n_thresholds: 100
+  mask_occupancy_threshold: 0.5
+  containment_tolerance_rule: kaichen_voxel_diagonal
+  visualization:
+    absolute_dose_scale_gy: [0.0, 60.0]
+    signed_error_scale_gy: [-20.0, 20.0]
+organ_volume:
+  occupancy_threshold: 0.5
+dose_3d:
+  max_points: 40000
+  view_elev: 22.0
+  view_azim: -60.0
+  cmap: turbo

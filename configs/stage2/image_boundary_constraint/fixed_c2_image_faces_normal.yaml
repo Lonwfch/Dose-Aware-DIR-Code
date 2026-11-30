@@ -1,0 +1,6 @@
+# Opt-in residual-SVF constraint on fixed C2 image-domain faces.
+# Normals are physical LPS image-axis normals; tangential/interior DOFs remain free.
+policy_id: fixed_c2_image_faces_normal_v1
+reference: fixed_c2_image_domain
+enabled: true
+normal_definition: physical_lps_image_axis_normals

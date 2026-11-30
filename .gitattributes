@@ -1,0 +1,10 @@
+* text=auto eol=lf
+# Keep source file line endings.
+src/** -text
+configs/** -text whitespace=cr-at-eol
+tests/** -text
+requirements.txt -text
+requirements-dev.txt -text
+*.md text eol=lf
+*.json text eol=lf
+provenance/** -text whitespace=cr-at-eol

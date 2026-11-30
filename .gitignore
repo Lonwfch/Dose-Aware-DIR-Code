@@ -1,0 +1,35 @@
+# Local environments and Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Patient data, generated results and credentials
+data/
+results/
+/runtime/
+cache/
+.cache/
+.sync/
+.env
+.env.*
+*.dcm
+*.nii
+*.nii.gz
+*.nrrd
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.log
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

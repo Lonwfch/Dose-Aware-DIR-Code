@@ -1,0 +1,57 @@
+mode: A2
+confidence_enabled: true
+dose_enabled: true
+moving_dose_ids:
+  - plan_1
+weights:
+  lambda_CT: 1.0
+  lambda_dose: 5.0
+  lambda_keep: 0.02
+  lambda_smooth: 0.1
+  lambda_jac: 1.0
+  lambda_cov: 2.0
+organ_weights:
+  Carina: 1.0
+  Heart: 1.0
+  Lung_L: 1.0
+  Lung_R: 1.0
+  SpinalCanal: 1.0
+  esophagus: 1.0
+soft_dvh:
+  dose_bins_gy:
+    start: 0
+    stop: 52
+    step: 1
+  temperature_per_gy: 2.0
+  epsilon: 1.0e-6
+confidence:
+  gradient_scale_percentile: 95.0
+  hu_clip_low: -1000.0
+  hu_clip_high: 2000.0
+  high_hu_low: 150.0
+  high_hu_high: 400.0
+  confidence_lncc_radius_mm: 5.0
+  lncc_epsilon: 1.0e-6
+  lncc_variance_epsilon: 1.0e-6
+  lncc_min_support_fraction: 0.75
+  eta: 2.0
+  c_CT: 0.25
+  c_keep: 0.50
+ct_loss:
+  ct_lncc_radius_mm: 10.0
+  ct_lncc_min_support_fraction: 0.75
+  ct_lncc_epsilon: 1.0e-6
+  ct_lncc_variance_epsilon: 1.0e-6
+optimization:
+  squaring_steps: 6
+  betas: [0.9, 0.999]
+  adam_epsilon: 1.0e-8
+  weight_decay: 0.0
+  full:
+    level_factors: [4, 2, 1]
+    steps_per_level: [150, 100, 50]
+    learning_rates: [0.05, 0.02, 0.01]
+  reduced:
+    level_factors: [4, 2]
+    steps_per_level: [150, 100]
+    learning_rates: [0.05, 0.02]

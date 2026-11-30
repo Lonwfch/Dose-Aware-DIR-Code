@@ -1,0 +1,19 @@
+# Deterministic Jacobian safety backtracking for the fixed 150/100 cohort.
+# This is not the adaptive plateau scheduler. Candidate updates that produce
+# det <= 0 are rejected; 150/100 counts accepted safe updates only.
+# learning_rate_decay applies only while retrying the same logical step;
+# the next accepted step starts again at the YAML/level base learning rate.
+policy_id: fixed_150_100_jacobian_safety_backtracking
+scheduler_mode: fixed
+criterion: det_le_0
+max_retries_per_accepted_step: 5
+learning_rate_decay: 0.5
+decay_scope: same_logical_step
+count: accepted_safe_updates
+post_level_jacobian_check: true
+# Isolated non-positive Jacobian voxels are reported (detJ_min, fold_count,
+# fold_fraction) and do not invalidate an otherwise finished run. The run
+# fails closed only for non-finite deformation or substantial folding:
+# fold_fraction > run_failure_fold_fraction. Candidate updates still use
+# det <= 0 rejection; this threshold is the native/final invalidation rule.
+run_failure_fold_fraction: 1.0e-4

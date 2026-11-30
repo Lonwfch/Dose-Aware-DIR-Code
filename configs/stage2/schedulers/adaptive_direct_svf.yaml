@@ -1,0 +1,35 @@
+# Approved experimental Direct-SVF scheduler policy.
+# Fixed Stage-2 experiment YAML and fixed 150/100 behavior remain unchanged.
+scheduler_mode: adaptive
+plateau_loss_source: loss_total
+dose_grace_source: raw_L_dose
+scheduler:
+  epsilon: 1.0e-8
+  dose_grace_improvement: 0.005
+  dose_grace_updates: 20
+  best_relative_tolerance: 1.0e-6
+  levels:
+    - factor: 4
+      base_lr: 0.05
+      min_steps: 50
+      # Deterministic safety ceiling, not a target scientific budget.
+      max_steps: 250
+      min_lr: 0.0125
+      window_size: 10
+      check_interval: 10
+      plateau_threshold: 0.005
+      patience: 2
+      reduction_factor: 0.5
+      max_reductions: 2
+    - factor: 2
+      base_lr: 0.02
+      min_steps: 40
+      # Deterministic safety ceiling, not a target scientific budget.
+      max_steps: 300
+      min_lr: 0.005
+      window_size: 10
+      check_interval: 10
+      plateau_threshold: 0.005
+      patience: 2
+      reduction_factor: 0.5
+      max_reductions: 2

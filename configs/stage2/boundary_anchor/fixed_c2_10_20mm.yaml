@@ -1,0 +1,10 @@
+# Physical FOV boundary anchor for residual Direct-SVF.
+# Distances are millimetres to the nearest fixed C2 image-FOV face, not voxel counts.
+# 0-10 mm: w_boundary = 0
+# 10-20 mm: raised-cosine taper from 0 to 1
+# >20 mm: w_boundary = 1
+policy_id: fixed_c2_boundary_anchor_10_20mm
+reference: fixed_c2_fov
+zero_band_mm: 10.0
+full_band_mm: 20.0
+taper: cosine
